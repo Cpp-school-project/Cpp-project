@@ -2,12 +2,15 @@
 #define MAPMODEL_H
 
 #include <QAbstractListModel>
+#include <QtQml/qqmlregistration.h>
 
 #include "map/GameMap.h"
 
 class MapModel : public QAbstractListModel
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_UNCREATABLE("MapModel vytvari GameController")
     Q_PROPERTY(int columns READ getColumns NOTIFY columnsChanged)
 
 public:

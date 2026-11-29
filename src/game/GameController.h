@@ -2,6 +2,7 @@
 #define GAMECONTROLLER_H
 
 #include <QObject>
+#include <QtQml/qqmlregistration.h>
 #include <memory>
 
 #include "map/GameMap.h"
@@ -11,6 +12,8 @@
 class GameController : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
+    QML_UNCREATABLE("GameController se vytvari v main.cpp")
     Q_PROPERTY(MapModel *mapModel READ getMapModel CONSTANT)
 
 public:

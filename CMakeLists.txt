@@ -33,9 +33,15 @@ qt_add_qml_module(appAntWar
     URI AntWar
     QML_FILES
         qml/Main.qml
+        qml/screens/GameScreen.qml
+        qml/components/TileView.qml
 )
 
-target_include_directories(appAntWar PRIVATE src)
+target_include_directories(appAntWar PRIVATE
+    src
+    src/game
+    src/models
+)
 
 target_link_libraries(appAntWar PRIVATE
     Qt6::Quick
