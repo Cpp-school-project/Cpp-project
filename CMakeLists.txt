@@ -19,6 +19,8 @@ qt_add_executable(appAntWar
     src/map/TerrainType.h
     src/map/Tile.h
     src/map/Tile.cpp
+    src/map/GameMap.h
+    src/map/GameMap.cpp
 )
 
 qt_add_qml_module(appAntWar
