@@ -8,7 +8,7 @@
 class MapModel : public QAbstractListModel
 {
     Q_OBJECT
-    Q_PROPERTY(int columns READ columns NOTIFY columnsChanged)
+    Q_PROPERTY(int columns READ getColumns NOTIFY columnsChanged)
 
 public:
     enum Roles {
@@ -21,7 +21,7 @@ public:
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    int columns() const;
+    int getColumns() const;
     void reload();
 
 signals:

@@ -28,7 +28,7 @@ QHash<int, QByteArray> MapModel::roleNames() const
     return {{TerrainRole, "terrain"}};
 }
 
-int MapModel::columns() const
+int MapModel::getColumns() const
 {
     return m_map->getWidth();
 }
