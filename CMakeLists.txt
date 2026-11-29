@@ -22,6 +22,9 @@ qt_add_executable(appAntWar
     src/map/Tile.cpp
     src/map/GameMap.h
     src/map/GameMap.cpp
+    src/map/MapGenerator.h
+    src/map/FixedMapGenerator.h
+    src/map/FixedMapGenerator.cpp
 )
 
 qt_add_qml_module(appAntWar

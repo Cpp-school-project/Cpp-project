@@ -3,11 +3,14 @@
 
 #include <vector>
 
+#include "MapGenerator.h"
 #include "Tile.h"
 
 class GameMap
 {
 public:
+    void generate(const MapGenerator &generator);
+
     int getWidth() const;
     int getHeight() const;
     bool isValidPosition(int x, int y) const;

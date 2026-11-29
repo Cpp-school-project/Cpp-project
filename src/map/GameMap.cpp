@@ -1,5 +1,10 @@
 #include "GameMap.h"
 
+void GameMap::generate(const MapGenerator &generator)
+{
+    m_grid = generator.generate();
+}
+
 int GameMap::getWidth() const
 {
     if (m_grid.empty())
