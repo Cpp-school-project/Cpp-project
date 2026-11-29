@@ -14,22 +14,34 @@ qt_add_executable(appAntWar
     src/main.cpp
     src/game/GameController.h
     src/game/GameController.cpp
-    src/units/Unit.cpp
     src/units/Unit.h
+    src/units/Unit.cpp
+    src/units/Kasty.h
     src/map/TerrainType.h
     src/map/Tile.h
     src/map/Tile.cpp
     src/map/GameMap.h
     src/map/GameMap.cpp
+    src/map/MapGenerator.h
+    src/map/FixedMapGenerator.h
+    src/map/FixedMapGenerator.cpp
+    src/models/MapModel.h
+    src/models/MapModel.cpp
 )
 
 qt_add_qml_module(appAntWar
     URI AntWar
     QML_FILES
         qml/Main.qml
+        qml/screens/GameScreen.qml
+        qml/components/TileView.qml
 )
 
-target_include_directories(appAntWar PRIVATE src)
+target_include_directories(appAntWar PRIVATE
+    src
+    src/game
+    src/models
+)
 
 target_link_libraries(appAntWar PRIVATE
     Qt6::Quick

@@ -3,11 +3,10 @@
 
 enum class TerrainType {
     Grass,
-    Dirt,
-    Water,
+    Sand,
+    Stone,
     Leaf,
-    Barricade,
-    Anthill
+    Water
 };
 
 #endif // TERRAINTYPE_H

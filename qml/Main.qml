@@ -1,7 +1,12 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
+import AntWar
 
 ApplicationWindow {
+    id: window
+
+    required property GameController gameController
+
     width: 1280
     height: 720
     minimumWidth: width
@@ -11,9 +16,8 @@ ApplicationWindow {
     visible: true
     title: "Válka mravenišť"
 
-    Button {
-        anchors.centerIn: parent
-        text: "Začít hru"
-        onClicked: gameController.startGame()
+    GameScreen {
+        anchors.fill: parent
+        gameController: window.gameController
     }
 }
