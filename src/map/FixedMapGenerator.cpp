@@ -1,6 +1,6 @@
 #include "FixedMapGenerator.h"
 
-// . trava, : pisek, # kameni, * listi, ~ louze
+// . trava, : pisek, # kameni, * listi, ~ voda (louze)
 FixedMapGenerator::FixedMapGenerator()
     : m_rows{
         "....**......",
@@ -15,16 +15,17 @@ FixedMapGenerator::FixedMapGenerator()
 {
 }
 
-std::vector<std::vector<Tile>> FixedMapGenerator::generate() const
+GameMap FixedMapGenerator::generate() const
 {
-    std::vector<std::vector<Tile>> grid;
-    for (const std::string &row : m_rows) {
-        std::vector<Tile> tiles;
-        for (char symbol : row)
-            tiles.push_back(Tile(charToTerrain(symbol)));
-        grid.push_back(tiles);
+    int height = static_cast<int>(m_rows.size());
+    int width = static_cast<int>(m_rows[0].size());
+
+    GameMap map(width, height);
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++)
+            map.setTerrain(x, y, charToTerrain(m_rows[y][x]));
     }
-    return grid;
+    return map;
 }
 
 TerrainType FixedMapGenerator::charToTerrain(char symbol)
@@ -35,9 +36,9 @@ TerrainType FixedMapGenerator::charToTerrain(char symbol)
     case '#':
         return TerrainType::Stone;
     case '*':
-        return TerrainType::Leaves;
+        return TerrainType::Leaf;
     case '~':
-        return TerrainType::Puddle;
+        return TerrainType::Water;
     default:
         return TerrainType::Grass;
     }

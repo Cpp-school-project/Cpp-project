@@ -2,22 +2,23 @@
 #define GAMEMAP_H
 
 #include <vector>
-
-#include "MapGenerator.h"
 #include "Tile.h"
 
-class GameMap
-{
+class GameMap {
 public:
-    void generate(const MapGenerator &generator);
+    GameMap(int width = 10, int height = 10);
 
     int getWidth() const;
     int getHeight() const;
     bool isValidPosition(int x, int y) const;
-    const Tile &getTile(int x, int y) const;
+
+    const Tile& getTile(int x, int y) const;
+    void setTerrain(int x, int y, TerrainType terrain);
 
 private:
-    std::vector<std::vector<Tile>> m_grid;
+    int m_width;
+    int m_height;
+    std::vector<Tile> m_tiles;
 };
 
-#endif
+#endif // GAMEMAP_H

@@ -1,13 +1,12 @@
 #ifndef TERRAINTYPE_H
 #define TERRAINTYPE_H
 
-enum class TerrainType
-{
+enum class TerrainType {
     Grass,
     Sand,
     Stone,
-    Leaves,
-    Puddle
+    Leaf,
+    Water
 };
 
-#endif
+#endif // TERRAINTYPE_H

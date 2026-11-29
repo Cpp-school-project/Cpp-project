@@ -11,7 +11,7 @@ class FixedMapGenerator : public MapGenerator
 public:
     FixedMapGenerator();
 
-    std::vector<std::vector<Tile>> generate() const override;
+    GameMap generate() const override;
 
 private:
     static TerrainType charToTerrain(char symbol);

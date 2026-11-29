@@ -47,10 +47,10 @@ QString MapModel::terrainName(TerrainType terrain)
         return "sand";
     case TerrainType::Stone:
         return "stone";
-    case TerrainType::Leaves:
-        return "leaves";
-    case TerrainType::Puddle:
-        return "puddle";
+    case TerrainType::Leaf:
+        return "leaf";
+    case TerrainType::Water:
+        return "water";
     default:
         return "grass";
     }

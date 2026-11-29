@@ -3,10 +3,9 @@
 
 #include "TerrainType.h"
 
-class Tile
-{
+class Tile {
 public:
-    explicit Tile(TerrainType terrain);
+    explicit Tile(TerrainType terrain = TerrainType::Grass);
 
     TerrainType getTerrain() const;
     void setTerrain(TerrainType terrain);
@@ -15,4 +14,4 @@ private:
     TerrainType m_terrain;
 };
 
-#endif
+#endif // TILE_H
