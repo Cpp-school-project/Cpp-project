@@ -25,6 +25,8 @@ qt_add_executable(appAntWar
     src/map/MapGenerator.h
     src/map/FixedMapGenerator.h
     src/map/FixedMapGenerator.cpp
+    src/models/MapModel.h
+    src/models/MapModel.cpp
 )
 
 qt_add_qml_module(appAntWar
