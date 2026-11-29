@@ -16,6 +16,7 @@ qt_add_executable(appAntWar
     src/game/GameController.cpp
     src/units/Unit.h
     src/units/Unit.cpp
+    src/units/Kasty.h
     src/map/TerrainType.h
     src/map/Tile.h
     src/map/Tile.cpp

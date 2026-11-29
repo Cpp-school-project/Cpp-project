@@ -5,13 +5,7 @@
 #ifndef CPP_PROJECT_UNIT_H
 #define CPP_PROJECT_UNIT_H
 
-enum class Kasty {
-    Worker,
-    Soldier,
-    Shooter,
-    WingedAnt,
-    Beetle
-};
+#include "Kasty.h"
 
 class Unit {
 private:
