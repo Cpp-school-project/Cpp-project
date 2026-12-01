@@ -39,6 +39,8 @@ qt_add_executable(appAntWar
         src/units/Beetle.h
         src/units/UnitFactory.cpp
         src/units/UnitFactory.h
+        src/units/MovementValidator.cpp
+        src/units/MovementValidator.h
 )
 
 qt_add_qml_module(appAntWar
