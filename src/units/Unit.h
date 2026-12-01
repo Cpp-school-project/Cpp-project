@@ -13,16 +13,29 @@ private:
     int m_y;
     int m_owner;
     Kasty m_kasta;
+    int m_hp;
+    int m_maxHp;
+    int m_attack;
+    int m_defense;
+    int m_moveRange;
 
 public:
-    Unit(int x, int y, int owner, Kasty kasta);
+    Unit(int x, int y, int owner, Kasty kasta, int maxHp, int attack, int defense, int moveRange);
     virtual ~Unit() = default;
 
     int getX() const;
     int getY() const;
     int getOwner() const;
     Kasty getKasta() const;
+    int getHp() const;
+    int getMaxHp() const;
+    int getAttack() const;
+    int getDefense() const;
+    int getMoveRange() const;
 
     void setPosition(int x, int y);
+    void takeDamage(int amount);
+    bool isAlive() const;
+    virtual bool canCrossWater() const;
 };
 #endif //CPP_PROJECT_UNIT_H
