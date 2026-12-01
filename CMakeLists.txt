@@ -27,6 +27,20 @@ qt_add_executable(appAntWar
     src/map/FixedMapGenerator.cpp
     src/models/MapModel.h
     src/models/MapModel.cpp
+        src/units/Worker.cpp
+        src/units/Worker.h
+        src/units/Soldier.cpp
+        src/units/Soldier.h
+        src/units/Shooter.cpp
+        src/units/Shooter.h
+        src/units/WingedAnt.cpp
+        src/units/WingedAnt.h
+        src/units/Beetle.cpp
+        src/units/Beetle.h
+        src/units/UnitFactory.cpp
+        src/units/UnitFactory.h
+        src/units/MovementValidator.cpp
+        src/units/MovementValidator.h
 )
 
 qt_add_qml_module(appAntWar
