@@ -37,6 +37,8 @@ qt_add_executable(appAntWar
         src/units/WingedAnt.h
         src/units/Beetle.cpp
         src/units/Beetle.h
+        src/units/UnitFactory.cpp
+        src/units/UnitFactory.h
 )
 
 qt_add_qml_module(appAntWar
