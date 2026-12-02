@@ -18,9 +18,10 @@ private:
     int m_attack;
     int m_defense;
     int m_moveRange;
+    int m_attackRange;
 
 public:
-    Unit(int x, int y, int owner, Kasty kasta, int maxHp, int attack, int defense, int moveRange);
+    Unit(int x, int y, int owner, Kasty kasta, int maxHp, int attack, int defense, int moveRange, int attackRange = 1);
     virtual ~Unit() = default;
 
     int getX() const;
@@ -32,6 +33,7 @@ public:
     int getAttack() const;
     int getDefense() const;
     int getMoveRange() const;
+    int getAttackRange() const;
 
     void setPosition(int x, int y);
     void takeDamage(int amount);

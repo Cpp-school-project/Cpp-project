@@ -11,5 +11,6 @@
 class Beetle : public Unit {
 public:
     Beetle(int x, int y, int owner);
+    bool canCrossWater() const override;
 };
 #endif //ANTWAR_BEETLE_H
