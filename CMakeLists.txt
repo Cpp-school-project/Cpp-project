@@ -41,6 +41,11 @@ qt_add_executable(appAntWar
         src/units/UnitFactory.h
         src/units/MovementValidator.cpp
         src/units/MovementValidator.h
+        src/colony/ChamberType.h
+        src/colony/Chamber.cpp
+        src/colony/Chamber.h
+        src/colony/Colony.cpp
+        src/colony/Colony.h
 )
 
 qt_add_qml_module(appAntWar
