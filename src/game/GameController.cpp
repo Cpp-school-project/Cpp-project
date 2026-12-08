@@ -17,11 +17,17 @@ MapModel *GameController::getMapModel()
     return &m_mapModel;
 }
 
+UnitModel *GameController::getUnitModel()
+{
+    return &m_unitModel;
+}
+
 void GameController::startGame()
 {
     m_map = m_mapGenerator->generate();
     m_mapModel.reload();
     createStartingUnits();
+    m_unitModel.setUnits(getAllUnits());
 }
 
 bool GameController::moveUnit(int fromX, int fromY, int toX, int toY)
@@ -31,6 +37,7 @@ bool GameController::moveUnit(int fromX, int fromY, int toX, int toY)
     if (unit == nullptr || !validator.canMoveTo(*unit, toX, toY))
         return false;
     unit->setPosition(toX, toY);
+    m_unitModel.setUnits(getAllUnits());
     return true;
 }
 

@@ -10,6 +10,7 @@
 #include "map/GameMap.h"
 #include "map/MapGenerator.h"
 #include "models/MapModel.h"
+#include "models/UnitModel.h"
 
 class GameController : public QObject
 {
@@ -17,11 +18,13 @@ class GameController : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("GameController se vytvari v main.cpp")
     Q_PROPERTY(MapModel *mapModel READ getMapModel CONSTANT)
+    Q_PROPERTY(UnitModel *unitModel READ getUnitModel CONSTANT)
 
 public:
     explicit GameController(QObject *parent = nullptr);
 
     MapModel *getMapModel();
+    UnitModel *getUnitModel();
 
     Q_INVOKABLE void startGame();
     Q_INVOKABLE bool moveUnit(int fromX, int fromY, int toX, int toY);
@@ -35,6 +38,7 @@ private:
     std::unique_ptr<MapGenerator> m_mapGenerator;
     MapModel m_mapModel;
     std::vector<Colony> m_colonies;
+    UnitModel m_unitModel;
 };
 
 #endif
