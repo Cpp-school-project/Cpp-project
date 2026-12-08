@@ -9,14 +9,18 @@
 #include "Unit.h"
 #include "map/GameMap.h"
 #include <vector>
-#include <memory>
 
 class MovementValidator {
 public:
-    static bool canMoveTo(const Unit& unit,
-                          int targetX,
-                          int targetY,
-                          const GameMap& map,
-                          const std::vector<std::unique_ptr<Unit>>& allUnits);
+    MovementValidator(const GameMap& map, const std::vector<const Unit*>& allUnits);
+
+    bool canMoveTo(const Unit& unit, int targetX, int targetY) const;
+
+private:
+    bool canReach(const Unit& unit, int x, int y, int targetX, int targetY, int stepsLeft) const;
+    bool isPassable(const Unit& unit, int x, int y) const;
+
+    const GameMap& m_map;
+    std::vector<const Unit*> m_allUnits;
 };
 #endif //ANTWAR_MOVEMENTVALIDATOR_H

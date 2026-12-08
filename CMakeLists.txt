@@ -27,6 +27,8 @@ qt_add_executable(appAntWar
     src/map/FixedMapGenerator.cpp
     src/models/MapModel.h
     src/models/MapModel.cpp
+    src/models/UnitModel.h
+    src/models/UnitModel.cpp
         src/units/Worker.cpp
         src/units/Worker.h
         src/units/Soldier.cpp
@@ -54,6 +56,7 @@ qt_add_qml_module(appAntWar
         qml/Main.qml
         qml/screens/GameScreen.qml
         qml/components/TileView.qml
+        qml/components/UnitView.qml
 )
 
 target_include_directories(appAntWar PRIVATE

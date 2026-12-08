@@ -10,6 +10,15 @@ int Colony::getFood() const { return m_food; }
 const std::vector<std::unique_ptr<Unit>>& Colony::getUnits() const { return m_units; }
 const std::vector<std::unique_ptr<Chamber>>& Colony::getChambers() const { return m_chambers; }
 
+Unit* Colony::getUnitAt(int x, int y) {
+    for (const auto& unit : m_units) {
+        if (unit->isAlive() && unit->getX() == x && unit->getY() == y) {
+            return unit.get();
+        }
+    }
+    return nullptr;
+}
+
 void Colony::addFood(int amount) {
     if (amount > 0) {
         m_food += amount;
