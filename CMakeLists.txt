@@ -56,6 +56,7 @@ qt_add_qml_module(appAntWar
         qml/Main.qml
         qml/screens/GameScreen.qml
         qml/components/TileView.qml
+        qml/components/UnitView.qml
 )
 
 target_include_directories(appAntWar PRIVATE

@@ -1,10 +1,12 @@
 import QtQuick
 
 Rectangle {
+    id: tile
+
     required property string terrain
 
-    width: 56
-    height: 56
+    signal clicked()
+
     border.width: 1
     border.color: "#40000000"
     color: {
@@ -20,5 +22,10 @@ Rectangle {
         default:
             return "#6ab04c"
         }
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        onClicked: tile.clicked()
     }
 }
