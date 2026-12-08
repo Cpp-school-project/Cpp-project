@@ -4,7 +4,9 @@
 #include <QObject>
 #include <QtQml/qqmlregistration.h>
 #include <memory>
+#include <vector>
 
+#include "colony/Colony.h"
 #include "map/GameMap.h"
 #include "map/MapGenerator.h"
 #include "models/MapModel.h"
@@ -22,11 +24,17 @@ public:
     MapModel *getMapModel();
 
     Q_INVOKABLE void startGame();
+    Q_INVOKABLE bool moveUnit(int fromX, int fromY, int toX, int toY);
 
 private:
+    void createStartingUnits();
+    Unit *findUnitAt(int x, int y);
+    std::vector<const Unit *> getAllUnits() const;
+
     GameMap m_map;
     std::unique_ptr<MapGenerator> m_mapGenerator;
     MapModel m_mapModel;
+    std::vector<Colony> m_colonies;
 };
 
 #endif

@@ -25,6 +25,7 @@ public:
     int getFood() const;
     const std::vector<std::unique_ptr<Unit>>& getUnits() const;
     const std::vector<std::unique_ptr<Chamber>>& getChambers() const;
+    Unit* getUnitAt(int x, int y);
 
     void addFood(int amount);
     bool spendFood(int amount);
