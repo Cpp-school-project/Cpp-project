@@ -119,3 +119,11 @@ void Colony::cleanupDestroyed() {
 bool Colony::isDefeated() const {
     return m_units.empty() && m_chambers.empty();
 }
+
+void Colony::resetUnitsTurn() {
+    for (const auto& unit : m_units) {
+        if (unit && unit->isAlive()) {
+            unit->resetTurn();
+        }
+    }
+}
