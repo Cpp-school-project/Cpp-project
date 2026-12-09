@@ -19,6 +19,8 @@ private:
     int m_defense;
     int m_moveRange;
     int m_attackRange;
+    bool m_hasMoved;
+    bool m_hasAttacked;
 
 public:
     Unit(int x, int y, int owner, Kasty kasta, int maxHp, int attack, int defense, int moveRange, int attackRange = 1);
@@ -34,6 +36,12 @@ public:
     int getDefense() const;
     int getMoveRange() const;
     int getAttackRange() const;
+
+    bool hasMoved() const;
+    bool hasAttacked() const;
+    void setMoved(bool moved);
+    void setAttacked(bool attacked);
+    void resetTurn();
 
     void setPosition(int x, int y);
     void takeDamage(int amount);

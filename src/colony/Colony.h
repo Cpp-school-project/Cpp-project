@@ -39,5 +39,6 @@ public:
     void addUnit(std::unique_ptr<Unit> unit);
     void cleanupDestroyed();
     bool isDefeated() const;
+    void resetUnitsTurn();
 };
 #endif //ANTWAR_COLONY_H
