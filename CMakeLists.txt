@@ -48,6 +48,10 @@ qt_add_executable(appAntWar
         src/colony/Chamber.h
         src/colony/Colony.cpp
         src/colony/Colony.h
+        src/combat/CombatStats.h
+        src/combat/BaseCombatStats.cpp
+        src/combat/BaseCombatStats.h
+        src/combat/CombatDecorator.h
 )
 
 qt_add_qml_module(appAntWar
