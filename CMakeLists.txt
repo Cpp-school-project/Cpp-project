@@ -52,6 +52,8 @@ qt_add_executable(appAntWar
         src/combat/BaseCombatStats.cpp
         src/combat/BaseCombatStats.h
         src/combat/CombatDecorator.h
+        src/combat/CombatResolver.cpp
+        src/combat/CombatResolver.h
 )
 
 qt_add_qml_module(appAntWar
