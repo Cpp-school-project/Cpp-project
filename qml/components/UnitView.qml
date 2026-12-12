@@ -7,6 +7,8 @@ Item {
     required property int tileY
     required property string kasta
     required property int owner
+    required property int hp
+    required property int maxHp
     property bool selected: false
 
     signal clicked()
@@ -39,6 +41,14 @@ Item {
                 }
             }
         }
+    }
+
+    Rectangle {
+        x: parent.width * 0.15
+        y: 2
+        width: parent.width * 0.7 * unitView.hp / unitView.maxHp
+        height: 5
+        color: "#2ecc71"
     }
 
     MouseArea {

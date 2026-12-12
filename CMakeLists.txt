@@ -14,6 +14,8 @@ qt_add_executable(appAntWar
     src/main.cpp
     src/game/GameController.h
     src/game/GameController.cpp
+    src/game/TurnManager.h
+    src/game/TurnManager.cpp
     src/units/Unit.h
     src/units/Unit.cpp
     src/units/Kasty.h
@@ -65,6 +67,7 @@ qt_add_qml_module(appAntWar
     URI AntWar
     QML_FILES
         qml/Main.qml
+        qml/screens/MainMenu.qml
         qml/screens/GameScreen.qml
         qml/components/TileView.qml
         qml/components/UnitView.qml

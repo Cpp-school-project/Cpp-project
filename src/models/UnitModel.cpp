@@ -27,6 +27,10 @@ QVariant UnitModel::data(const QModelIndex &index, int role) const
         return kastaName(unit->getKasta());
     case OwnerRole:
         return unit->getOwner();
+    case HpRole:
+        return unit->getHp();
+    case MaxHpRole:
+        return unit->getMaxHp();
     default:
         return QVariant();
     }
@@ -34,7 +38,8 @@ QVariant UnitModel::data(const QModelIndex &index, int role) const
 
 QHash<int, QByteArray> UnitModel::roleNames() const
 {
-    return {{TileXRole, "tileX"}, {TileYRole, "tileY"}, {KastaRole, "kasta"}, {OwnerRole, "owner"}};
+    return {{TileXRole, "tileX"}, {TileYRole, "tileY"}, {KastaRole, "kasta"},
+            {OwnerRole, "owner"}, {HpRole, "hp"}, {MaxHpRole, "maxHp"}};
 }
 
 void UnitModel::setUnits(const std::vector<const Unit *> &units)

@@ -11,6 +11,8 @@ Item {
     property int selectedX: -1
     property int selectedY: -1
 
+    signal menuClicked()
+
     function tileClicked(tileX, tileY) {
         if (selectedX < 0)
             return
@@ -18,14 +20,47 @@ Item {
             selectedX = selectedY = -1
     }
 
-    Button {
+    function unitClicked(tileX, tileY) {
+        if (selectedX >= 0 && gameController.attackUnit(selectedX, selectedY, tileX, tileY)) {
+            selectedX = selectedY = -1
+            return
+        }
+        selectedX = tileX
+        selectedY = tileY
+    }
+
+    Row {
         anchors.top: parent.top
         anchors.topMargin: 16
         anchors.horizontalCenter: parent.horizontalCenter
-        text: "Nová hra"
-        onClicked: {
-            screen.selectedX = screen.selectedY = -1
-            screen.gameController.startGame()
+        spacing: 12
+
+        Button {
+            text: "Menu"
+            onClicked: screen.menuClicked()
+        }
+
+        Button {
+            text: "Nová hra"
+            onClicked: {
+                screen.selectedX = screen.selectedY = -1
+                screen.gameController.startGame()
+            }
+        }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "Na tahu: " + (screen.gameController.currentPlayer === 0 ? "červený" : "modrý")
+            color: "white"
+            font.pixelSize: 20
+        }
+
+        Button {
+            text: "Přeskočit tah"
+            onClicked: {
+                screen.selectedX = screen.selectedY = -1
+                screen.gameController.endTurn()
+            }
         }
     }
 
@@ -57,10 +92,7 @@ Item {
                 width: screen.tileSize
                 height: screen.tileSize
                 selected: tileX === screen.selectedX && tileY === screen.selectedY
-                onClicked: {
-                    screen.selectedX = tileX
-                    screen.selectedY = tileY
-                }
+                onClicked: screen.unitClicked(tileX, tileY)
             }
         }
     }
