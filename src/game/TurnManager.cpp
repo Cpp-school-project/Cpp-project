@@ -10,7 +10,7 @@ int TurnManager::getCurrentPlayer() const
     return m_currentPlayer;
 }
 
-bool TurnManager::canMove(const Unit &unit) const
+bool TurnManager::canAct(const Unit &unit) const
 {
     return unit.getOwner() == m_currentPlayer && !unit.hasMoved();
 }

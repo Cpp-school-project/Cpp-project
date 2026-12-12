@@ -18,7 +18,9 @@ public:
         TileXRole = Qt::UserRole + 1,
         TileYRole,
         KastaRole,
-        OwnerRole
+        OwnerRole,
+        HpRole,
+        MaxHpRole
     };
 
     explicit UnitModel(QObject *parent = nullptr);

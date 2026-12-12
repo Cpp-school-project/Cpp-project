@@ -8,8 +8,10 @@
 
 #include "TurnManager.h"
 #include "colony/Colony.h"
+#include "combat/CombatStats.h"
 #include "map/GameMap.h"
 #include "map/MapGenerator.h"
+#include "map/WeatherType.h"
 #include "models/MapModel.h"
 #include "models/UnitModel.h"
 
@@ -31,6 +33,7 @@ public:
 
     Q_INVOKABLE void startGame();
     Q_INVOKABLE bool moveUnit(int fromX, int fromY, int toX, int toY);
+    Q_INVOKABLE bool attackUnit(int fromX, int fromY, int toX, int toY);
     Q_INVOKABLE void endTurn();
 
 signals:
@@ -40,8 +43,11 @@ private:
     void createStartingUnits();
     Unit *findUnitAt(int x, int y);
     std::vector<const Unit *> getAllUnits() const;
+    std::unique_ptr<CombatStats> createCombatStats(const Unit &unit) const;
+    void removeDeadUnits();
 
     GameMap m_map;
+    WeatherType m_weather;
     std::unique_ptr<MapGenerator> m_mapGenerator;
     MapModel m_mapModel;
     std::vector<Colony> m_colonies;

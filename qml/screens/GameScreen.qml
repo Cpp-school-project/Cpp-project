@@ -20,6 +20,15 @@ Item {
             selectedX = selectedY = -1
     }
 
+    function unitClicked(tileX, tileY) {
+        if (selectedX >= 0 && gameController.attackUnit(selectedX, selectedY, tileX, tileY)) {
+            selectedX = selectedY = -1
+            return
+        }
+        selectedX = tileX
+        selectedY = tileY
+    }
+
     Row {
         anchors.top: parent.top
         anchors.topMargin: 16
@@ -83,10 +92,7 @@ Item {
                 width: screen.tileSize
                 height: screen.tileSize
                 selected: tileX === screen.selectedX && tileY === screen.selectedY
-                onClicked: {
-                    screen.selectedX = tileX
-                    screen.selectedY = tileY
-                }
+                onClicked: screen.unitClicked(tileX, tileY)
             }
         }
     }

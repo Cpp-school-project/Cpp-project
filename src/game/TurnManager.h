@@ -12,7 +12,7 @@ public:
     TurnManager();
 
     int getCurrentPlayer() const;
-    bool canMove(const Unit &unit) const;
+    bool canAct(const Unit &unit) const;
     void endTurn(std::vector<Colony> &colonies);
     void reset();
 
