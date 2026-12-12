@@ -54,6 +54,11 @@ qt_add_executable(appAntWar
         src/combat/CombatDecorator.h
         src/combat/CombatResolver.cpp
         src/combat/CombatResolver.h
+        src/map/WeatherType.h
+        src/combat/TerrainDecorator.h
+        src/combat/TerrainDecorator.cpp
+        src/combat/WeatherDecorator.h
+        src/combat/WeatherDecorator.cpp
 )
 
 qt_add_qml_module(appAntWar
