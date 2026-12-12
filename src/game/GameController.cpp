@@ -22,23 +22,40 @@ UnitModel *GameController::getUnitModel()
     return &m_unitModel;
 }
 
+int GameController::getCurrentPlayer() const
+{
+    return m_turnManager.getCurrentPlayer();
+}
+
 void GameController::startGame()
 {
     m_map = m_mapGenerator->generate();
     m_mapModel.reload();
     createStartingUnits();
     m_unitModel.setUnits(getAllUnits());
+    m_turnManager.reset();
+    emit currentPlayerChanged();
 }
 
 bool GameController::moveUnit(int fromX, int fromY, int toX, int toY)
 {
     Unit *unit = findUnitAt(fromX, fromY);
+    if (unit == nullptr || !m_turnManager.canMove(*unit))
+        return false;
     MovementValidator validator(m_map, getAllUnits());
-    if (unit == nullptr || !validator.canMoveTo(*unit, toX, toY))
+    if (!validator.canMoveTo(*unit, toX, toY))
         return false;
     unit->setPosition(toX, toY);
+    unit->setMoved(true);
     m_unitModel.setUnits(getAllUnits());
+    endTurn();
     return true;
+}
+
+void GameController::endTurn()
+{
+    m_turnManager.endTurn(m_colonies);
+    emit currentPlayerChanged();
 }
 
 void GameController::createStartingUnits()

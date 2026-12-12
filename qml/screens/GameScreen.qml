@@ -38,6 +38,21 @@ Item {
                 screen.gameController.startGame()
             }
         }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "Na tahu: " + (screen.gameController.currentPlayer === 0 ? "červený" : "modrý")
+            color: "white"
+            font.pixelSize: 20
+        }
+
+        Button {
+            text: "Přeskočit tah"
+            onClicked: {
+                screen.selectedX = screen.selectedY = -1
+                screen.gameController.endTurn()
+            }
+        }
     }
 
     Item {

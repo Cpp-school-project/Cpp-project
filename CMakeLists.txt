@@ -14,6 +14,8 @@ qt_add_executable(appAntWar
     src/main.cpp
     src/game/GameController.h
     src/game/GameController.cpp
+    src/game/TurnManager.h
+    src/game/TurnManager.cpp
     src/units/Unit.h
     src/units/Unit.cpp
     src/units/Kasty.h
