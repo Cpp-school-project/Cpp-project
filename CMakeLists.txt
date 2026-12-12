@@ -65,6 +65,7 @@ qt_add_qml_module(appAntWar
     URI AntWar
     QML_FILES
         qml/Main.qml
+        qml/screens/MainMenu.qml
         qml/screens/GameScreen.qml
         qml/components/TileView.qml
         qml/components/UnitView.qml

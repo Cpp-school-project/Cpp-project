@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import AntWar
@@ -16,8 +17,22 @@ ApplicationWindow {
     visible: true
     title: "Válka mravenišť"
 
-    GameScreen {
+    StackView {
+        id: stack
         anchors.fill: parent
-        gameController: window.gameController
+        initialItem: MainMenu {
+            onStartClicked: {
+                window.gameController.startGame()
+                stack.push(gameScreen)
+            }
+        }
+    }
+
+    Component {
+        id: gameScreen
+        GameScreen {
+            gameController: window.gameController
+            onMenuClicked: stack.pop()
+        }
     }
 }

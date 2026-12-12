@@ -11,6 +11,8 @@ Item {
     property int selectedX: -1
     property int selectedY: -1
 
+    signal menuClicked()
+
     function tileClicked(tileX, tileY) {
         if (selectedX < 0)
             return
@@ -18,14 +20,23 @@ Item {
             selectedX = selectedY = -1
     }
 
-    Button {
+    Row {
         anchors.top: parent.top
         anchors.topMargin: 16
         anchors.horizontalCenter: parent.horizontalCenter
-        text: "Nová hra"
-        onClicked: {
-            screen.selectedX = screen.selectedY = -1
-            screen.gameController.startGame()
+        spacing: 12
+
+        Button {
+            text: "Menu"
+            onClicked: screen.menuClicked()
+        }
+
+        Button {
+            text: "Nová hra"
+            onClicked: {
+                screen.selectedX = screen.selectedY = -1
+                screen.gameController.startGame()
+            }
         }
     }
 
